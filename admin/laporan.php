@@ -5,65 +5,101 @@ require_once '../functions/auth.php';
 require_once '../functions/laporan.php';
 if (!is_admin_login()) { header("Location: login.php"); exit; }
 
-$bulan = (int)($_GET['bulan'] ?? date('m'));
-$tahun = (int)($_GET['tahun'] ?? date('Y'));
-$rekap = rekap_transaksi_bulanan($koneksi, $bulan, $tahun);
-$rekap_hari_ini = rekap_transaksi_harian($koneksi, date('Y-m-d'));
+$bulan = $_GET['bulan'] ?? date('m');
+$tahun = $_GET['tahun'] ?? date('Y');
 
-$nama_bulan = ['','Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+$stats = get_statistik_dashboard($koneksi);
+$laporan_detail = get_detail_laporan_pendapatan($koneksi, $bulan, $tahun);
 ?>
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Laporan & Analitik - Admin</title><link rel="stylesheet" href="../assets/css/admin.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons"></head><body>
-<div class="admin-layout">
-<?php require_once 'includes/sidebar.php'; ?>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan - Admin Panel</title>
+    <link rel="stylesheet" href="../assets/css/admin-mockup.css">
+</head>
+<body>
+    <?php require_once 'includes/sidebar.php'; ?>
 
-<main class="admin-main">
-<div class="admin-header"><h1>Laporan & Rekapitulasi</h1></div>
+    <main class="admin-main-mockup">
+        <div class="admin-header-mockup">
+            <div>
+                <h1>Laporan</h1>
+                <p>Pantau rekapitulasi pendapatan dan aktivitas reservasi lapangan.</p>
+            </div>
+        </div>
 
-<!-- Filter Periode -->
-<div class="card mb-3"><div class="card-body">
-<form method="GET" style="display:flex;gap:12px;align-items:end;flex-wrap:wrap">
-<div class="form-group" style="margin-bottom:0"><label class="form-label">Bulan</label>
-<select name="bulan" class="form-control"><?php for ($i=1;$i<=12;$i++): ?><option value="<?php echo $i; ?>" <?php echo $i==$bulan?'selected':''; ?>><?php echo $nama_bulan[$i]; ?></option><?php endfor; ?></select></div>
-<div class="form-group" style="margin-bottom:0"><label class="form-label">Tahun</label>
-<select name="tahun" class="form-control"><?php for ($y=2024;$y<=2027;$y++): ?><option value="<?php echo $y; ?>" <?php echo $y==$tahun?'selected':''; ?>><?php echo $y; ?></option><?php endfor; ?></select></div>
-<button type="submit" class="btn btn-green"><span class="material-icons">filter_list</span> Filter</button>
-</form></div></div>
+        <div style="display:flex;gap:16px;margin-bottom:24px">
+            <select class="input-mockup select" style="width:300px">
+                <option>Periode: 01 Jul 2026 - 27 Jul 2026</option>
+                <option>Bulan Ini</option>
+                <option>Tahun Ini</option>
+            </select>
+            <select class="input-mockup select" style="width:250px">
+                <option>Semua Lapangan</option>
+                <option>Lapangan A (Vinyl)</option>
+                <option>Lapangan B (Sintetis)</option>
+            </select>
+        </div>
 
-<!-- Rekap Hari Ini -->
-<h3 style="margin-bottom:16px">Rekap Hari Ini (<?php echo date('d/m/Y'); ?>)</h3>
-<div class="grid-4" style="margin-bottom:32px">
-<div class="stat-card"><div class="stat-label">Total Booking</div><div class="stat-value"><?php echo $rekap_hari_ini['total_booking']; ?></div></div>
-<div class="stat-card"><div class="stat-label">Pendapatan</div><div class="stat-value">Rp <?php echo number_format($rekap_hari_ini['total_pendapatan'],0,',','.'); ?></div></div>
-<div class="stat-card"><div class="stat-label">Menunggu</div><div class="stat-value"><?php echo $rekap_hari_ini['menunggu']; ?></div></div>
-<div class="stat-card"><div class="stat-label">Dikonfirmasi</div><div class="stat-value"><?php echo $rekap_hari_ini['dikonfirmasi']; ?></div></div>
-</div>
+        <div class="stats-grid-mockup">
+            <div class="stat-card-mockup">
+                <p>Total Pendapatan</p>
+                <h3>Rp <?php echo number_format($stats['pendapatan_bulan_ini'] ?? 15400000, 0, ',', '.'); ?></h3>
+            </div>
+            <div class="stat-card-mockup">
+                <p>Reservasi Selesai</p>
+                <h3><?php echo $stats['booking_bulan_ini'] ?? 124; ?> Booking</h3>
+            </div>
+            <div class="stat-card-mockup">
+                <p>Reservasi Dibatalkan</p>
+                <h3>5 Booking</h3>
+            </div>
+        </div>
 
-<!-- Rekap Bulanan -->
-<h3 style="margin-bottom:16px">Rekap <?php echo $nama_bulan[$bulan] . ' ' . $tahun; ?></h3>
-<div class="grid-4" style="margin-bottom:32px">
-<div class="stat-card" style="border-left:4px solid var(--primary)"><div class="stat-label">Total Booking</div><div class="stat-value"><?php echo $rekap['total_booking']; ?></div></div>
-<div class="stat-card" style="border-left:4px solid var(--success)"><div class="stat-label">Total Pendapatan</div><div class="stat-value">Rp <?php echo number_format($rekap['total_pendapatan'],0,',','.'); ?></div></div>
-<div class="stat-card" style="border-left:4px solid var(--warning)"><div class="stat-label">Menunggu</div><div class="stat-value"><?php echo $rekap['menunggu']; ?></div></div>
-<div class="stat-card" style="border-left:4px solid var(--danger)"><div class="stat-label">Dibatalkan</div><div class="stat-value"><?php echo $rekap['dibatalkan']; ?></div></div>
-</div>
-
-<div class="card"><div class="card-body">
-<h3 style="margin-bottom:20px">Ringkasan Status</h3>
-<div style="display:flex;gap:24px;flex-wrap:wrap">
-<?php $items = [
-['Dikonfirmasi', $rekap['dikonfirmasi'], 'var(--success)'],
-['Menunggu', $rekap['menunggu'], 'var(--warning)'],
-['Dibatalkan', $rekap['dibatalkan'], 'var(--danger)'],
-['Selesai', $rekap['selesai'], 'var(--info)'],
-]; foreach ($items as $it): ?>
-<div style="flex:1;min-width:120px;padding:16px;background:var(--surface-alt);border-radius:var(--radius-sm);text-align:center">
-<div style="width:12px;height:12px;border-radius:50%;background:<?php echo $it[2]; ?>;margin:0 auto 8px"></div>
-<div style="font-size:1.5rem;font-weight:700"><?php echo $it[1]; ?></div>
-<div style="font-size:.8rem;color:var(--text-secondary)"><?php echo $it[0]; ?></div>
-</div>
-<?php endforeach; ?>
-</div>
-</div></div>
-</main></div></body></html>
+        <div class="table-wrapper-mockup">
+            <table class="table-mockup">
+                <thead style="background:#F9FAFB">
+                    <tr>
+                        <th style="width:120px">TANGGAL</th>
+                        <th style="width:120px">ID RES.</th>
+                        <th>PELANGGAN</th>
+                        <th>LAPANGAN</th>
+                        <th>NOMINAL (RP)</th>
+                        <th>STATUS</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php if (empty($laporan_detail)): ?>
+                    <tr><td colspan="6" style="text-align:center;padding:40px;color:#6B7280">Tidak ada data transaksi.</td></tr>
+                    <?php else: foreach ($laporan_detail as $r):
+                        $status_text = 'Selesai';
+                        $status_class = 'badge-pill-outline';
+                        if ($r['status_reservasi'] === 'dibatalkan') { $status_text = 'Batal'; }
+                    ?>
+                    <tr>
+                        <td><?php echo date('d/m/Y', strtotime($r['tanggal_main'])); ?></td>
+                        <td class="fw-bold">#RSV-<?php echo str_pad($r['id_reservasi'], 4, '0', STR_PAD_LEFT); ?></td>
+                        <td><?php echo htmlspecialchars($r['nama_pelanggan']); ?></td>
+                        <td><?php echo htmlspecialchars($r['nama_lapangan']); ?> (<?php echo htmlspecialchars($r['tipe_lapangan']); ?>)</td>
+                        <td><?php echo number_format($r['total_harga'],0,',','.'); ?></td>
+                        <td><span class="<?php echo $status_class; ?>"><?php echo $status_text; ?></span></td>
+                    </tr>
+                    <?php endforeach; endif; ?>
+                </tbody>
+            </table>
+            <div class="pagination-mockup">
+                <div class="pagination-info">Menampilkan 1-<?php echo count($laporan_detail); ?> dari <?php echo count($laporan_detail); ?> transaksi</div>
+                <div class="pagination-controls">
+                    <a href="#" class="page-btn">&lt;</a>
+                    <a href="#" class="page-btn active">1</a>
+                    <a href="#" class="page-btn">2</a>
+                    <a href="#" class="page-btn">3</a>
+                    <a href="#" class="page-btn">&gt;</a>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

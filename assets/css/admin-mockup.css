@@ -1,0 +1,59 @@
+/* --- Admin Mockup Layout & Table Styles (Image 1 & 2) --- */
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0; background: #FFFFFF; font-family: 'Inter', sans-serif; color: #111827; }
+a { text-decoration: none; color: inherit; }
+
+/* Sidebar */
+.sidebar-mockup { width: 260px; height: 100vh; position: fixed; left: 0; top: 0; background: #FFFFFF; border-right: 1.5px solid #000; display: flex; flex-direction: column; z-index: 100; }
+.sidebar-brand-mockup { display: flex; align-items: center; gap: 16px; padding: 40px 24px 60px; }
+.avatar-circle-mockup { width: 56px; height: 56px; background: #E5E7EB; border-radius: 50%; }
+.sidebar-brand-mockup h2 { font-size: 1.1rem; font-weight: 800; color: #000; margin: 0; letter-spacing: -.5px; }
+.sidebar-nav-mockup { display: flex; flex-direction: column; flex: 1; }
+.sidebar-nav-mockup a { display: block; padding: 14px 24px; font-size: .95rem; font-weight: 500; color: #333; text-decoration: none; border-left: 3px solid transparent; }
+.sidebar-nav-mockup a:hover { background: #F9FAFB; }
+.sidebar-nav-mockup a.active { background: #F3F4F6; font-weight: 700; color: #000; border: 1.5px solid #000; border-left: none; border-right: none; margin-bottom: 32px; padding: 12px 24px; }
+.sidebar-footer-mockup { padding: 24px 0; border-top: 1.5px solid #000; display: flex; flex-direction: column; }
+.sidebar-footer-mockup a { display: block; padding: 10px 24px; font-size: .95rem; font-weight: 500; color: #333; text-decoration: none; }
+.sidebar-footer-mockup a:hover { background: #F9FAFB; }
+
+/* Main Content */
+.admin-main-mockup { margin-left: 260px; padding: 48px; background: #FFFFFF; min-height: 100vh; }
+.admin-header-mockup { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 32px; }
+.admin-header-mockup h1 { font-size: 2rem; font-weight: 800; color: #000; margin: 0 0 8px; letter-spacing: -.5px; }
+.admin-header-mockup p { font-size: 1rem; color: #4B5563; margin: 0; }
+.btn-outline-mockup { padding: 12px 20px; font-weight: 700; color: #000; background: #F9FAFB; border: 1.5px solid #000; font-size: .9rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all .2s; }
+.btn-outline-mockup:hover { background: #E5E7EB; }
+
+/* Filter Bar */
+.filter-bar-mockup { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; border: 1.5px solid #000; margin-bottom: 24px; gap: 16px; background: #FFFFFF; }
+.filter-group-mockup { display: flex; gap: 16px; flex: 1; align-items: center; }
+.input-mockup { padding: 10px 16px; border: 1.5px solid #000; font-size: .95rem; font-family: 'Inter', sans-serif; background: #FFFFFF; outline: none; }
+.input-mockup.search { width: 320px; background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 001.48-5.34c-.47-2.78-2.79-5-5.59-5.34a6.505 6.505 0 00-7.27 7.27c.34 2.8 2.56 5.12 5.34 5.59a6.5 6.5 0 005.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49L15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" fill="%236B7280"/></svg>') no-repeat left 12px center; background-size: 20px; padding-left: 40px; }
+.input-mockup.select { padding-right: 32px; appearance: none; background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z" fill="black"/></svg>') no-repeat right 12px center; background-size: 20px; cursor: pointer; min-width: 200px; }
+
+/* Data Table */
+.table-wrapper-mockup { border: 1.5px solid #000; width: 100%; margin-bottom: 24px; background: #FFFFFF; }
+.table-mockup { width: 100%; border-collapse: collapse; text-align: left; }
+.table-mockup th, .table-mockup td { padding: 24px; border-bottom: 1.5px solid #000; vertical-align: top; }
+.table-mockup th { font-size: .75rem; font-weight: 800; color: #000; letter-spacing: 0.5px; text-transform: uppercase; }
+.table-mockup td { font-size: .95rem; color: #111827; }
+.table-mockup tbody tr:last-child td { border-bottom: none; }
+.badge-pill-outline { padding: 6px 16px; border: 1.5px solid #000; border-radius: 20px; font-size: .85rem; font-weight: 500; display: inline-block; background: #F3F4F6; }
+.btn-sm-outline { padding: 6px 16px; border: 1.5px solid #000; font-size: .85rem; font-weight: 500; color: #000; background: transparent; cursor: pointer; text-decoration: none; display: inline-block; }
+.btn-sm-outline:hover { background: #F3F4F6; }
+.text-muted-sm { color: #6B7280; font-size: .85rem; display: block; margin-top: 4px; }
+.fw-bold { font-weight: 700; color: #000; }
+
+/* Pagination */
+.pagination-mockup { padding: 20px 24px; border-top: 1.5px solid #000; display: flex; justify-content: space-between; align-items: center; background: #FFFFFF; }
+.pagination-info { font-size: .95rem; color: #4B5563; }
+.pagination-controls { display: flex; gap: 8px; }
+.page-btn { width: 32px; height: 32px; border: 1.5px solid #000; display: flex; align-items: center; justify-content: center; font-size: .95rem; font-weight: 500; text-decoration: none; color: #000; background: #FFFFFF; cursor: pointer; }
+.page-btn:hover { background: #F3F4F6; }
+.page-btn.active { background: #000; color: #FFFFFF; }
+
+/* Stats Cards (Image 2) */
+.stats-grid-mockup { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 24px; }
+.stat-card-mockup { padding: 24px; border: 1.5px solid #000; border-radius: 8px; background: #FFFFFF; }
+.stat-card-mockup p { font-size: .95rem; color: #4B5563; font-weight: 500; margin-bottom: 12px; }
+.stat-card-mockup h3 { font-size: 2rem; font-weight: 800; color: #000; margin: 0; letter-spacing: -.5px; }
