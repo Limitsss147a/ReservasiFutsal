@@ -17,7 +17,7 @@ $reservasi_list = get_semua_reservasi($koneksi, $filter);
     <link rel="stylesheet" href="../assets/css/admin-mockup.css">
 </head>
 <body>
-    <?php require_once 'includes/sidebar.php'; ?>
+    <?php require_once 'includes/sidebar-mockup.php'; ?>
 
     <main class="admin-main-mockup">
         <div class="admin-header-mockup">

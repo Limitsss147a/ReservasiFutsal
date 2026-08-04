@@ -4,33 +4,49 @@
  */
 $current_page = basename($_SERVER['PHP_SELF'], '.php');
 ?>
-<aside class="sidebar-mockup" id="sidebar">
-    <div class="sidebar-brand-mockup">
-        <div class="avatar-circle-mockup"></div>
-        <h2>Admin Panel</h2>
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+        <div class="avatar-circle">
+            <span class="material-icons">account_circle</span>
+        </div>
+        <div>
+            <h2>Admin Panel</h2>
+            <small>Venue Manager</small>
+        </div>
     </div>
     
-    <nav class="sidebar-nav-mockup">
+    <nav class="sidebar-nav">
         <a href="dashboard.php" class="<?php echo $current_page === 'dashboard' ? 'active' : ''; ?>">
-            Dashboard
+            <span class="material-icons">dashboard</span>
+            <span>Dashboard</span>
         </a>
         <a href="reservasi.php" class="<?php echo $current_page === 'reservasi' ? 'active' : ''; ?>">
-            Manajemen Reservasi
+            <span class="material-icons">calendar_month</span>
+            <span>Manajemen Reservasi</span>
         </a>
         <a href="master-data.php" class="<?php echo $current_page === 'master-data' ? 'active' : ''; ?>">
-            Manajemen Master Data
+            <span class="material-icons">folder</span>
+            <span>Manajemen Data</span>
         </a>
         <a href="laporan.php" class="<?php echo $current_page === 'laporan' ? 'active' : ''; ?>">
-            Laporan
+            <span class="material-icons">analytics</span>
+            <span>Laporan</span>
         </a>
     </nav>
 
-    <div class="sidebar-footer-mockup">
+    <a href="../jadwal.php" class="btn-sidebar-action">
+        <span class="material-icons">add</span>
+        <span>Tambah Reservasi</span>
+    </a>
+
+    <div class="sidebar-footer">
         <a href="pengaturan.php" class="<?php echo $current_page === 'pengaturan' ? 'active' : ''; ?>">
-            Pengaturan
+            <span class="material-icons">settings</span>
+            <span>Pengaturan</span>
         </a>
         <a href="../proses/logout.php">
-            Keluar
+            <span class="material-icons">logout</span>
+            <span>Keluar</span>
         </a>
     </div>
 </aside>
