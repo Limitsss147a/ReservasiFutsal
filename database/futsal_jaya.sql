@@ -73,7 +73,7 @@ CREATE TABLE IF NOT EXISTS pembayaran (
 
 -- Admin default (password: admin123)
 INSERT INTO admin (nama_admin, username, password) VALUES
-('Super Admin', 'admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi');
+('Super Admin', 'admin', '$2y$10$tmgQS9L4EnGTbbvgb4CfB.NluSGGdKkdAqbyw6al6C1wrKCIZsEXe');
 
 -- Data Lapangan
 INSERT INTO lapangan (nama_lapangan, tipe_lapangan, harga_per_jam_siang, harga_per_jam_malam, status_aktif, deskripsi) VALUES
@@ -83,8 +83,8 @@ INSERT INTO lapangan (nama_lapangan, tipe_lapangan, harga_per_jam_siang, harga_p
 
 -- Data Pelanggan contoh (password: user123)
 INSERT INTO pelanggan (nama, no_hp, email, password) VALUES
-('Budi Santoso', '081234567890', 'budi@email.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi'),
-('Andi Pratama', '081298765432', 'andi@email.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi');
+('Budi Santoso', '081234567890', 'budi@email.com', '$2y$10$wYdkmfQeLgjJAq5N3U7Yy.qJLVkPQUg1RocDyjbkfHVbtjzz5I8mO'),
+('Andi Pratama', '081298765432', 'andi@email.com', '$2y$10$wYdkmfQeLgjJAq5N3U7Yy.qJLVkPQUg1RocDyjbkfHVbtjzz5I8mO');
 
 -- Data Reservasi contoh
 INSERT INTO reservasi (id_pelanggan, id_lapangan, tanggal_main, jam_mulai, jam_selesai, total_harga, status_reservasi) VALUES
