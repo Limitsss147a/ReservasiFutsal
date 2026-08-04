@@ -13,7 +13,7 @@ $rekap_hari_ini = rekap_transaksi_harian($koneksi, date('Y-m-d'));
 $nama_bulan = ['','Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 ?>
 <!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Laporan - Futsal Jaya</title><link rel="stylesheet" href="../assets/css/style.css">
+<title>Laporan & Analitik - Admin</title><link rel="stylesheet" href="../assets/css/admin.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons"></head><body>
 <div class="admin-layout">
 <?php require_once 'includes/sidebar.php'; ?>
