@@ -119,3 +119,65 @@ function get_penggunaan_per_jam($koneksi, $tanggal) {
     
     return $data;
 }
+
+/**
+ * Mendapatkan daftar pelanggan beserta total reservasi
+ * @param mysqli $koneksi
+ * @param string $search
+ * @return array
+ */
+function get_semua_pelanggan_dengan_stats($koneksi, $search = '') {
+    $search = mysqli_real_escape_string($koneksi, trim($search));
+    $where = '';
+    if ($search !== '') {
+        $where = "WHERE p.nama LIKE '%$search%' OR p.email LIKE '%$search%' OR p.no_hp LIKE '%$search%'";
+    }
+    
+    $query = "SELECT p.*, COUNT(r.id_reservasi) as total_reservasi 
+              FROM pelanggan p 
+              LEFT JOIN reservasi r ON p.id_pelanggan = r.id_pelanggan 
+              $where 
+              GROUP BY p.id_pelanggan 
+              ORDER BY p.id_pelanggan DESC";
+    $result = mysqli_query($koneksi, $query);
+    $data = [];
+    if ($result) {
+        while ($row = mysqli_fetch_assoc($result)) {
+            $data[] = $row;
+        }
+    }
+    return $data;
+}
+
+/**
+ * Mendapatkan rincian laporan pendapatan terverifikasi
+ * @param mysqli $koneksi
+ * @param int|null $bulan
+ * @param int|null $tahun
+ * @return array
+ */
+function get_detail_laporan_pendapatan($koneksi, $bulan = null, $tahun = null) {
+    $where = "WHERE p.status_pembayaran = 'terverifikasi'";
+    if ($bulan && $tahun) {
+        $bulan = (int)$bulan;
+        $tahun = (int)$tahun;
+        $where .= " AND MONTH(r.tanggal_main) = $bulan AND YEAR(r.tanggal_main) = $tahun";
+    }
+    
+    $query = "SELECT p.*, r.tanggal_main, r.jam_mulai, r.jam_selesai, r.total_harga, l.nama_lapangan, pel.nama as nama_pelanggan 
+              FROM pembayaran p 
+              JOIN reservasi r ON p.id_reservasi = r.id_reservasi 
+              JOIN lapangan l ON r.id_lapangan = l.id_lapangan 
+              JOIN pelanggan pel ON r.id_pelanggan = pel.id_pelanggan 
+              $where 
+              ORDER BY p.waktu_bayar DESC";
+    $result = mysqli_query($koneksi, $query);
+    $data = [];
+    if ($result) {
+        while ($row = mysqli_fetch_assoc($result)) {
+            $data[] = $row;
+        }
+    }
+    return $data;
+}
+

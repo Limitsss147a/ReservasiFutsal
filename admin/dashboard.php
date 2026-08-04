@@ -16,20 +16,7 @@ $reservasi_menunggu = get_semua_reservasi($koneksi, 'menunggu');
 <title>Dashboard Admin - Futsal Jaya</title><link rel="stylesheet" href="../assets/css/style.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons"></head><body>
 <div class="admin-layout">
-<!-- Sidebar -->
-<aside class="sidebar" id="sidebar">
-<div class="sidebar-brand"><span class="material-icons" style="font-size:1.75rem">sports_soccer</span>
-<div><h2>Admin Panel</h2><small>Venue Manager</small></div></div>
-<nav class="sidebar-nav">
-<a href="dashboard.php" class="active"><span class="material-icons">dashboard</span>Dashboard</a>
-<a href="reservasi.php"><span class="material-icons">calendar_month</span>Manajemen Reservasi</a>
-<a href="master-data.php"><span class="material-icons">database</span>Manajemen Master Data</a>
-<a href="laporan.php"><span class="material-icons">analytics</span>Laporan</a>
-</nav>
-<div class="sidebar-footer">
-<a href="dashboard.php" style="display:flex;align-items:center;gap:8px;padding:12px 16px"><span class="material-icons">settings</span>Pengaturan</a>
-<a href="../proses/logout.php" style="display:flex;align-items:center;gap:8px;padding:12px 16px"><span class="material-icons">logout</span>Keluar</a>
-</div></aside>
+<?php require_once 'includes/sidebar.php'; ?>
 
 <!-- Main Content -->
 <main class="admin-main">
