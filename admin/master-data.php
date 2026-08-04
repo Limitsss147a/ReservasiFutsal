@@ -43,7 +43,7 @@ $nama_bulan = ['','Januari','Februari','Maret','April','Mei','Juni','Juli','Agus
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manajemen Master Data - Futsal Jaya</title>
+    <title>Manajemen Data - Futsal Jaya</title>
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 </head>
@@ -53,188 +53,185 @@ $nama_bulan = ['','Januari','Februari','Maret','April','Mei','Juni','Juli','Agus
 
     <main class="admin-main">
         <div class="admin-header">
-            <h1>Manajemen Master Data</h1>
+            <h1>Manajemen Data</h1>
             <p>Kelola pengaturan lapangan, pelanggan, dan laporan finansial Futsal Jaya.</p>
         </div>
 
-        <!-- Sub Tabs Navigation (Exact matching Stitch UI mockup) -->
+        <!-- Sub Tabs Navigation (Exact to Mockup Image 2) -->
         <div class="sub-tabs-nav">
             <a href="?tab=lapangan" class="sub-tab-item <?php echo $active_tab === 'lapangan' ? 'active' : ''; ?>">
-                <span class="material-icons" style="font-size:1.1rem">sports_soccer</span> Pengaturan Lapangan
+                Pengaturan Lapangan
             </a>
             <a href="?tab=pelanggan" class="sub-tab-item <?php echo $active_tab === 'pelanggan' ? 'active' : ''; ?>">
-                <span class="material-icons" style="font-size:1.1rem">people</span> Data Pelanggan
+                Data Pelanggan
             </a>
             <a href="?tab=pendapatan" class="sub-tab-item <?php echo $active_tab === 'pendapatan' ? 'active' : ''; ?>">
-                <span class="material-icons" style="font-size:1.1rem">payments</span> Laporan Pendapatan
+                Laporan Pendapatan
             </a>
         </div>
 
-        <!-- TAB 1: PENGATURAN LAPANGAN -->
+        <!-- TAB 1: PENGATURAN LAPANGAN (Exact Layout Image 2) -->
         <?php if ($active_tab === 'lapangan'): ?>
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
-                <h3>Daftar Lapangan Futsal</h3>
-                <button class="btn btn-green" onclick="document.getElementById('modal-tambah').classList.add('active')" id="btn-tambah-lapangan">
-                    <span class="material-icons">add</span> Tambah Lapangan
-                </button>
-            </div>
+            <div class="card-frame">
+                <div class="card-frame-header">
+                    <h3>Daftar Lapangan</h3>
+                    <button class="btn btn-outline btn-sm" onclick="document.getElementById('modal-tambah').classList.add('active')" id="btn-tambah-lapangan" style="font-weight:600">
+                        + Tambah
+                    </button>
+                </div>
 
-            <div class="table-wrap">
-                <table class="data-table">
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Nama Lapangan</th>
-                            <th>Tipe</th>
-                            <th>Harga Siang</th>
-                            <th>Harga Malam</th>
-                            <th>Status</th>
-                            <th>Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <?php foreach ($lapangan_list as $l): ?>
-                        <tr>
-                            <td>#LAP-<?php echo sprintf('%03d', $l['id_lapangan']); ?></td>
-                            <td><strong><?php echo htmlspecialchars($l['nama_lapangan']); ?></strong></td>
-                            <td><?php echo htmlspecialchars($l['tipe_lapangan']); ?></td>
-                            <td>Rp <?php echo number_format($l['harga_per_jam_siang'],0,',','.'); ?></td>
-                            <td>Rp <?php echo number_format($l['harga_per_jam_malam'],0,',','.'); ?></td>
-                            <td><span class="badge badge-<?php echo $l['status_aktif']==='aktif'?'success':'danger'; ?>"><?php echo $l['status_aktif']; ?></span></td>
-                            <td style="display:flex;gap:8px">
-                                <button class="btn btn-outline btn-sm" onclick="editLapangan(<?php echo htmlspecialchars(json_encode($l)); ?>)"><span class="material-icons" style="font-size:.85rem">edit</span></button>
-                                <form method="POST" style="display:inline" onsubmit="return confirm('Hapus lapangan ini?')">
-                                    <input type="hidden" name="action" value="hapus">
-                                    <input type="hidden" name="id" value="<?php echo $l['id_lapangan']; ?>">
-                                    <button type="submit" class="btn btn-danger btn-sm"><span class="material-icons" style="font-size:.85rem">delete</span></button>
-                                </form>
-                            </td>
-                        </tr>
-                        <?php endforeach; ?>
-                    </tbody>
-                </table>
+                <div class="table-wrap" style="border:none">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>NAMA LAPANGAN</th>
+                                <th>JENIS</th>
+                                <th>HARGA SIANG (RP)</th>
+                                <th>HARGA MALAM (RP)</th>
+                                <th>STATUS</th>
+                                <th>AKSI</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php foreach ($lapangan_list as $l): ?>
+                            <tr>
+                                <td>
+                                    <div style="display:flex;align-items:center;gap:12px">
+                                        <span class="material-icons" style="color:#64748B;font-size:1.4rem">radio_button_unchecked</span>
+                                        <strong><?php echo htmlspecialchars($l['nama_lapangan']); ?> (<?php echo htmlspecialchars($l['tipe_lapangan']); ?>)</strong>
+                                    </div>
+                                </td>
+                                <td><?php echo htmlspecialchars($l['tipe_lapangan']); ?> Standar</td>
+                                <td>Rp <?php echo number_format($l['harga_per_jam_siang'],0,',','.'); ?> / jam</td>
+                                <td>Rp <?php echo number_format($l['harga_per_jam_malam'],0,',','.'); ?> / jam</td>
+                                <td>
+                                    <?php if ($l['status_aktif'] === 'aktif'): ?>
+                                        <span style="color:#16A34A;font-weight:600">● Aktif</span>
+                                    <?php else: ?>
+                                        <span style="color:#DC2626;font-weight:600">● Maintenance</span>
+                                    <?php endif; ?>
+                                </td>
+                                <td>
+                                    <button class="btn btn-outline btn-sm" onclick="editLapangan(<?php echo htmlspecialchars(json_encode($l)); ?>)" style="padding:4px 10px;font-size:.8rem">[Edit]</button>
+                                </td>
+                            </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
         <!-- TAB 2: DATA PELANGGAN -->
         <?php elseif ($active_tab === 'pelanggan'): ?>
-            <div class="card mb-3">
-                <div class="card-body">
-                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
-                        <h3 style="margin:0">Member Terdaftar</h3>
-                        <form method="GET" action="" style="display:flex;gap:8px;margin:0">
-                            <input type="hidden" name="tab" value="pelanggan">
-                            <input type="text" name="q" class="form-control" placeholder="Cari member..." value="<?php echo htmlspecialchars($search_pelanggan); ?>" style="width:240px" id="search-member">
-                            <button type="submit" class="btn btn-green btn-sm"><span class="material-icons">search</span></button>
-                        </form>
-                    </div>
+            <div class="card-frame">
+                <div class="card-frame-header">
+                    <h3>Data Pelanggan</h3>
+                    <form method="GET" action="" style="display:flex;gap:8px;margin:0">
+                        <input type="hidden" name="tab" value="pelanggan">
+                        <input type="text" name="q" class="form-control" placeholder="Cari member..." value="<?php echo htmlspecialchars($search_pelanggan); ?>" style="width:240px;padding:8px 12px;font-size:.85rem" id="search-member">
+                        <button type="submit" class="btn btn-green btn-sm"><span class="material-icons" style="font-size:1rem">search</span></button>
+                    </form>
                 </div>
-            </div>
 
-            <div class="table-wrap">
-                <table class="data-table">
-                    <thead>
-                        <tr>
-                            <th>ID Pelanggan</th>
-                            <th>Nama</th>
-                            <th>Email</th>
-                            <th>No. Telepon</th>
-                            <th>Total Reservasi</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <?php if (empty($pelanggan_list)): ?>
-                        <tr><td colspan="6" style="text-align:center;padding:40px;color:var(--text-muted)">Tidak ada data pelanggan ditemukan.</td></tr>
-                        <?php else: foreach ($pelanggan_list as $p): ?>
-                        <tr>
-                            <td><strong>#CUST-<?php echo sprintf('%03d', $p['id_pelanggan']); ?></strong></td>
-                            <td><strong><?php echo htmlspecialchars($p['nama']); ?></strong></td>
-                            <td><?php echo htmlspecialchars($p['email']); ?></td>
-                            <td><?php echo htmlspecialchars($p['no_hp']); ?></td>
-                            <td><strong style="color:var(--primary)"><?php echo $p['total_reservasi']; ?>x</strong></td>
-                            <td><span class="badge badge-success">● Aktif</span></td>
-                        </tr>
-                        <?php endforeach; endif; ?>
-                    </tbody>
-                </table>
+                <div class="table-wrap" style="border:none">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID PELANGGAN</th>
+                                <th>NAMA PELANGGAN</th>
+                                <th>EMAIL</th>
+                                <th>NO. TELEPON</th>
+                                <th>TOTAL RESERVASI</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php if (empty($pelanggan_list)): ?>
+                            <tr><td colspan="6" style="text-align:center;padding:40px;color:var(--text-muted)">Tidak ada data pelanggan ditemukan.</td></tr>
+                            <?php else: foreach ($pelanggan_list as $p): ?>
+                            <tr>
+                                <td><strong>#CUST-<?php echo sprintf('%03d', $p['id_pelanggan']); ?></strong></td>
+                                <td><strong><?php echo htmlspecialchars($p['nama']); ?></strong></td>
+                                <td><?php echo htmlspecialchars($p['email']); ?></td>
+                                <td><?php echo htmlspecialchars($p['no_hp']); ?></td>
+                                <td><strong style="color:var(--primary)"><?php echo $p['total_reservasi']; ?>x</strong></td>
+                                <td><span style="color:#16A34A;font-weight:600">● Aktif</span></td>
+                            </tr>
+                            <?php endforeach; endif; ?>
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
         <!-- TAB 3: LAPORAN PENDAPATAN -->
         <?php elseif ($active_tab === 'pendapatan'): ?>
-            <div class="card mb-3">
-                <div class="card-body">
-                    <form method="GET" style="display:flex;gap:12px;align-items:end;flex-wrap:wrap">
+            <div class="card-frame">
+                <div class="card-frame-header">
+                    <h3>Laporan Pendapatan</h3>
+                    <form method="GET" style="display:flex;gap:8px;align-items:center;margin:0">
                         <input type="hidden" name="tab" value="pendapatan">
-                        <div class="form-group" style="margin-bottom:0">
-                            <label class="form-label">Bulan</label>
-                            <select name="bulan" class="form-control">
-                                <?php for ($i=1;$i<=12;$i++): ?>
-                                <option value="<?php echo $i; ?>" <?php echo $i==$filter_bulan?'selected':''; ?>><?php echo $nama_bulan[$i]; ?></option>
-                                <?php endfor; ?>
-                            </select>
-                        </div>
-                        <div class="form-group" style="margin-bottom:0">
-                            <label class="form-label">Tahun</label>
-                            <select name="tahun" class="form-control">
-                                <?php for ($y=2024;$y<=2027;$y++): ?>
-                                <option value="<?php echo $y; ?>" <?php echo $y==$filter_tahun?'selected':''; ?>><?php echo $y; ?></option>
-                                <?php endfor; ?>
-                            </select>
-                        </div>
-                        <button type="submit" class="btn btn-green"><span class="material-icons">filter_alt</span> Filter Periode</button>
+                        <select name="bulan" class="form-control" style="padding:6px 12px;font-size:.85rem;width:auto">
+                            <?php for ($i=1;$i<=12;$i++): ?>
+                            <option value="<?php echo $i; ?>" <?php echo $i==$filter_bulan?'selected':''; ?>><?php echo $nama_bulan[$i]; ?></option>
+                            <?php endfor; ?>
+                        </select>
+                        <select name="tahun" class="form-control" style="padding:6px 12px;font-size:.85rem;width:auto">
+                            <?php for ($y=2024;$y<=2027;$y++): ?>
+                            <option value="<?php echo $y; ?>" <?php echo $y==$filter_tahun?'selected':''; ?>><?php echo $y; ?></option>
+                            <?php endfor; ?>
+                        </select>
+                        <button type="submit" class="btn btn-green btn-sm">Filter</button>
                     </form>
                 </div>
-            </div>
 
-            <div class="grid-3 mb-3">
-                <div class="stat-card" style="border-left:4px solid var(--success)">
-                    <div class="stat-label">Total Pendapatan Terverifikasi</div>
-                    <div class="stat-value" style="color:var(--primary)">Rp <?php echo number_format($rekap_bulanan['total_pendapatan'],0,',','.'); ?></div>
-                    <div class="stat-change"><span class="material-icons" style="font-size:.9rem">verified</span> Periode <?php echo $nama_bulan[$filter_bulan] . ' ' . $filter_tahun; ?></div>
+                <div class="grid-3 mb-3">
+                    <div class="stat-card" style="border-left:4px solid var(--success)">
+                        <div class="stat-label">Total Pendapatan Terverifikasi</div>
+                        <div class="stat-value" style="color:var(--primary)">Rp <?php echo number_format($rekap_bulanan['total_pendapatan'],0,',','.'); ?></div>
+                        <div class="stat-change"><span class="material-icons" style="font-size:.9rem">verified</span> Periode <?php echo $nama_bulan[$filter_bulan] . ' ' . $filter_tahun; ?></div>
+                    </div>
+                    <div class="stat-card" style="border-left:4px solid var(--primary)">
+                        <div class="stat-label">Total Reservasi Berhasil</div>
+                        <div class="stat-value"><?php echo $rekap_bulanan['dikonfirmasi'] + $rekap_bulanan['selesai']; ?> Transaksi</div>
+                        <div class="stat-change"><span class="material-icons" style="font-size:.9rem">check_circle</span> Status Terverifikasi/Selesai</div>
+                    </div>
+                    <div class="stat-card" style="border-left:4px solid var(--accent)">
+                        <div class="stat-label">Pendapatan Menunggu</div>
+                        <div class="stat-value" style="color:var(--accent)"><?php echo $rekap_bulanan['menunggu']; ?> Transaksi</div>
+                        <div class="stat-change negative"><span class="material-icons" style="font-size:.9rem">pending</span> Membutuhkan Verifikasi</div>
+                    </div>
                 </div>
-                <div class="stat-card" style="border-left:4px solid var(--primary)">
-                    <div class="stat-label">Total Reservasi Berhasil</div>
-                    <div class="stat-value"><?php echo $rekap_bulanan['dikonfirmasi'] + $rekap_bulanan['selesai']; ?> Transaksi</div>
-                    <div class="stat-change"><span class="material-icons" style="font-size:.9rem">check_circle</span> Status Terverifikasi/Selesai</div>
-                </div>
-                <div class="stat-card" style="border-left:4px solid var(--accent)">
-                    <div class="stat-label">Pendapatan Menunggu</div>
-                    <div class="stat-value" style="color:var(--accent)"><?php echo $rekap_bulanan['menunggu']; ?> Transaksi</div>
-                    <div class="stat-change negative"><span class="material-icons" style="font-size:.9rem">pending</span> Membutuhkan Verifikasi</div>
-                </div>
-            </div>
 
-            <div class="table-wrap">
-                <table class="data-table">
-                    <thead>
-                        <tr>
-                            <th>ID Bayar</th>
-                            <th>Tanggal Main</th>
-                            <th>Pelanggan</th>
-                            <th>Lapangan</th>
-                            <th>Metode</th>
-                            <th>Jenis Bayar</th>
-                            <th>Jumlah Bayar</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <?php if (empty($pendapatan_list)): ?>
-                        <tr><td colspan="8" style="text-align:center;padding:40px;color:var(--text-muted)">Belum ada transaksi pendapatan terverifikasi untuk periode ini.</td></tr>
-                        <?php else: foreach ($pendapatan_list as $bayar): ?>
-                        <tr>
-                            <td>#PAY-<?php echo sprintf('%04d', $bayar['id_pembayaran']); ?></td>
-                            <td><?php echo date('d/m/Y', strtotime($bayar['tanggal_main'])); ?></td>
-                            <td><strong><?php echo htmlspecialchars($bayar['nama_pelanggan']); ?></strong></td>
-                            <td><?php echo htmlspecialchars($bayar['nama_lapangan']); ?></td>
-                            <td><?php echo htmlspecialchars($bayar['metode_pembayaran']); ?></td>
-                            <td><span class="badge badge-secondary"><?php echo $bayar['jenis_bayar']; ?></span></td>
-                            <td><strong style="color:var(--primary)">Rp <?php echo number_format($bayar['jumlah_bayar'],0,',','.'); ?></strong></td>
-                            <td><span class="badge badge-success">Terverifikasi</span></td>
-                        </tr>
-                        <?php endforeach; endif; ?>
-                    </tbody>
-                </table>
+                <div class="table-wrap" style="border:none">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID BAYAR</th>
+                                <th>TANGGAL MAIN</th>
+                                <th>PELANGGAN</th>
+                                <th>LAPANGAN</th>
+                                <th>METODE</th>
+                                <th>JUMLAH BAYAR</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php if (empty($pendapatan_list)): ?>
+                            <tr><td colspan="7" style="text-align:center;padding:40px;color:var(--text-muted)">Belum ada transaksi pendapatan terverifikasi untuk periode ini.</td></tr>
+                            <?php else: foreach ($pendapatan_list as $bayar): ?>
+                            <tr>
+                                <td>#PAY-<?php echo sprintf('%04d', $bayar['id_pembayaran']); ?></td>
+                                <td><?php echo date('d/m/Y', strtotime($bayar['tanggal_main'])); ?></td>
+                                <td><strong><?php echo htmlspecialchars($bayar['nama_pelanggan']); ?></strong></td>
+                                <td><?php echo htmlspecialchars($bayar['nama_lapangan']); ?></td>
+                                <td><?php echo htmlspecialchars($bayar['metode_pembayaran']); ?></td>
+                                <td><strong style="color:var(--primary)">Rp <?php echo number_format($bayar['jumlah_bayar'],0,',','.'); ?></strong></td>
+                                <td><span style="color:#16A34A;font-weight:600">● Terverifikasi</span></td>
+                            </tr>
+                            <?php endforeach; endif; ?>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         <?php endif; ?>
     </main>

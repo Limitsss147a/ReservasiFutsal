@@ -25,8 +25,8 @@ $current_page = basename($_SERVER['PHP_SELF'], '.php');
             <span>Manajemen Reservasi</span>
         </a>
         <a href="master-data.php" class="<?php echo $current_page === 'master-data' ? 'active' : ''; ?>">
-            <span class="material-icons">database</span>
-            <span>Manajemen Master Data</span>
+            <span class="material-icons">folder</span>
+            <span>Manajemen Data</span>
         </a>
         <a href="laporan.php" class="<?php echo $current_page === 'laporan' ? 'active' : ''; ?>">
             <span class="material-icons">analytics</span>

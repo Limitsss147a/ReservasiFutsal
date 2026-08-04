@@ -273,101 +273,115 @@ textarea.form-control { resize: vertical; min-height: 80px; }
 .auth-card .logo .material-icons { font-size: 2.5rem; color: var(--primary); }
 .auth-subtitle { text-align: center; color: var(--text-secondary); font-size: .9rem; margin-bottom: 32px; }
 
-/* --- Admin Layout & Sidebar --- */
+/* --- Admin Layout & Sidebar (Matching Image 1 & 2) --- */
 .admin-layout { display: flex; min-height: 100vh; }
 .sidebar {
-    width: 270px; background: #1B2430;
+    width: 270px; background: #0B3B18;
     color: #fff; display: flex; flex-direction: column;
     position: fixed; top: 0; left: 0; bottom: 0; z-index: 50;
     box-shadow: 4px 0 20px rgba(0,0,0,.15);
 }
 .sidebar-brand {
-    padding: 24px 20px; border-bottom: 1px solid rgba(255,255,255,.08);
+    padding: 24px 20px; border-bottom: 1px solid rgba(255,255,255,.1);
     display: flex; align-items: center; gap: 14px;
 }
 .sidebar-brand .avatar-circle {
-    width: 42px; height: 42px; border-radius: 50%;
-    background: rgba(255,255,255,.12);
+    width: 44px; height: 44px; border-radius: 50%;
+    background: rgba(255,255,255,.18);
     display: flex; align-items: center; justify-content: center;
-    color: #10B981; font-size: 1.5rem; flex-shrink: 0;
+    color: #FFFFFF; font-size: 1.6rem; flex-shrink: 0;
 }
 .sidebar-brand h2 { font-size: 1.1rem; font-weight: 700; color: #FFFFFF; line-height: 1.2; margin: 0; }
-.sidebar-brand small { font-size: .75rem; color: #94A3B8; display: block; margin-top: 2px; }
-.sidebar-nav { flex: 1; padding: 20px 14px; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 4px; }
+.sidebar-brand small { font-size: .75rem; color: rgba(255,255,255,.7); display: block; margin-top: 2px; }
+
+.sidebar-nav { flex: 1; padding: 20px 14px; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 6px; }
 .sidebar-nav a {
-    display: flex; align-items: center; gap: 12px;
-    padding: 11px 16px; border-radius: 28px;
-    font-size: .88rem; font-weight: 500;
-    color: #94A3B8; transition: all .2s ease;
-    text-decoration: none; line-height: 1.3;
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 18px; border-radius: 12px;
+    font-size: .95rem; font-weight: 500;
+    color: rgba(255,255,255,.85); transition: all .2s ease;
+    text-decoration: none; white-space: nowrap;
 }
 .sidebar-nav a:hover {
-    background: rgba(255,255,255,.06); color: #FFFFFF;
+    background: rgba(255,255,255,.1); color: #FFFFFF;
 }
 .sidebar-nav a.active {
-    background: #059669; color: #FFFFFF; font-weight: 600;
-    box-shadow: 0 4px 12px rgba(5,150,105,.3);
+    background: #18521C; color: #FFFFFF; font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0,0,0,.2);
 }
-.sidebar-nav a .material-icons { font-size: 1.3rem; flex-shrink: 0; }
+.sidebar-nav a .material-icons { font-size: 1.4rem; flex-shrink: 0; color: inherit; }
 
 .btn-sidebar-action {
     display: flex; align-items: center; justify-content: center; gap: 8px;
-    background: #10B981; color: #FFFFFF !important;
-    padding: 12px 18px; border-radius: 28px;
-    font-weight: 600; font-size: .88rem;
+    background: #2E7D32; color: #FFFFFF !important;
+    padding: 12px 18px; border-radius: 12px;
+    font-weight: 600; font-size: .9rem;
     margin: 12px 14px 16px; text-decoration: none;
-    transition: all .2s ease; box-shadow: 0 4px 12px rgba(16,185,129,.25);
+    transition: all .2s ease; box-shadow: 0 4px 10px rgba(0,0,0,.2);
     border: none; cursor: pointer; text-align: center;
 }
 .btn-sidebar-action:hover {
-    background: #059669; transform: translateY(-1px);
-    box-shadow: 0 6px 16px rgba(16,185,129,.35);
+    background: #1B5E20; transform: translateY(-1px);
 }
 
 .sidebar-footer {
-    padding: 16px 14px 20px; border-top: 1px solid rgba(255,255,255,.08);
-    display: flex; flex-direction: column; gap: 4px;
+    padding: 16px 14px 20px; border-top: 1px solid rgba(255,255,255,.1);
+    display: flex; flex-direction: column; gap: 6px;
 }
 .sidebar-footer a {
-    display: flex; align-items: center; gap: 12px;
-    padding: 10px 16px; border-radius: 24px;
-    font-size: .88rem; font-weight: 500;
-    color: #94A3B8; transition: all .2s ease; text-decoration: none;
+    display: flex; align-items: center; gap: 14px;
+    padding: 12px 18px; border-radius: 12px;
+    font-size: .95rem; font-weight: 500;
+    color: rgba(255,255,255,.85); transition: all .2s ease; text-decoration: none;
+    white-space: nowrap;
 }
 .sidebar-footer a:hover {
-    color: #FFFFFF; background: rgba(255,255,255,.08);
+    color: #FFFFFF; background: rgba(255,255,255,.1);
 }
 .sidebar-footer a.active {
-    background: #059669; color: #FFFFFF; font-weight: 600;
-    box-shadow: 0 4px 12px rgba(5,150,105,.3);
+    background: #18521C; color: #FFFFFF; font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0,0,0,.2);
 }
-.sidebar-footer a .material-icons { font-size: 1.25rem; }
+.sidebar-footer a .material-icons { font-size: 1.3rem; flex-shrink: 0; }
 
 .admin-main {
     flex: 1; margin-left: 270px; padding: 36px 40px;
-    background: var(--bg); min-height: 100vh;
+    background: #FAFAFA; min-height: 100vh;
 }
 .admin-header {
-    margin-bottom: 32px;
+    margin-bottom: 28px;
 }
-.admin-header h1 { font-size: 1.75rem; font-weight: 800; color: #0F172A; }
-.admin-header p { color: #64748B; font-size: .95rem; margin-top: 4px; }
+.admin-header h1 { font-size: 1.85rem; font-weight: 800; color: #0F172A; letter-spacing: -.5px; }
+.admin-header p { color: #64748B; font-size: .95rem; margin-top: 6px; }
 
-/* --- Sub Tabs Navigation (Master Data) --- */
+/* --- Sub Tabs Navigation (Exact to Image 2) --- */
 .sub-tabs-nav {
-    display: flex; gap: 32px; border-bottom: 1px solid #E2E8F0;
+    display: flex; gap: 36px; border-bottom: 1px solid #E2E8F0;
     margin-bottom: 28px; padding-bottom: 0;
 }
 .sub-tab-item {
     display: inline-flex; align-items: center; gap: 8px;
-    padding: 12px 4px 16px; font-weight: 600; font-size: .95rem;
+    padding: 12px 0 16px; font-weight: 600; font-size: .95rem;
     color: #64748B; border-bottom: 3px solid transparent;
     transition: all .2s ease; text-decoration: none; cursor: pointer;
 }
-.sub-tab-item:hover { color: #059669; }
+.sub-tab-item:hover { color: #0B3B18; }
 .sub-tab-item.active {
-    color: #059669; border-bottom-color: #059669;
+    color: #0B3B18; border-bottom-color: #0B3B18; font-weight: 700;
 }
+
+/* --- Card Table Frame (Exact to Image 2 Mockup) --- */
+.card-frame {
+    background: #FFFFFF; border-radius: 16px;
+    border: 1.5px solid #E2E8F0; box-shadow: 0 2px 8px rgba(0,0,0,.03);
+    padding: 24px 28px; margin-bottom: 32px;
+}
+.card-frame-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid #F1F5F9;
+}
+.card-frame-header h3 { font-size: 1.15rem; font-weight: 700; color: #0F172A; }
+
 
 
 /* --- Jadwal Grid --- */
