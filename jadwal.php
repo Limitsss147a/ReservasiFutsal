@@ -64,7 +64,7 @@ if ($res_result) {
         </div>
     </nav>
 
-    <div class="container section">
+    <div class="container container-wide section">
         <div class="jadwal-main-grid">
             <!-- Left Column: Matrix Schedule Table (Exact to Image 2) -->
             <div>
