@@ -17,13 +17,14 @@ $laporan_detail = get_detail_laporan_pendapatan($koneksi, $bulan, $tahun);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Laporan - Admin Panel</title>
-    <link rel="stylesheet" href="../assets/css/admin-mockup.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
 </head>
 <body>
-    <?php require_once 'includes/sidebar-mockup.php'; ?>
-
-    <main class="admin-main-mockup">
-        <div class="admin-header-mockup">
+    <div class="admin-layout">
+        <?php require_once 'includes/sidebar.php'; ?>
+    
+        <main class="admin-main">
+            <div class="admin-header">
             <div>
                 <h1>Laporan</h1>
                 <p>Pantau rekapitulasi pendapatan dan aktivitas reservasi lapangan.</p>
@@ -104,5 +105,6 @@ $laporan_detail = get_detail_laporan_pendapatan($koneksi, $bulan, $tahun);
             </div>
         </div>
     </main>
+    </div>
 </body>
 </html>

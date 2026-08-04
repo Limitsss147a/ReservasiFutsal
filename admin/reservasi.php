@@ -14,13 +14,14 @@ $reservasi_list = get_semua_reservasi($koneksi, $filter);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manajemen Reservasi - Admin</title>
-    <link rel="stylesheet" href="../assets/css/admin-mockup.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
 </head>
 <body>
-    <?php require_once 'includes/sidebar-mockup.php'; ?>
-
-    <main class="admin-main-mockup">
-        <div class="admin-header-mockup">
+    <div class="admin-layout">
+        <?php require_once 'includes/sidebar.php'; ?>
+    
+        <main class="admin-main">
+            <div class="admin-header">
             <div>
                 <h1>Manajemen Reservasi</h1>
                 <p>Kelola jadwal, status, dan verifikasi pembayaran lapangan.</p>
@@ -107,5 +108,6 @@ $reservasi_list = get_semua_reservasi($koneksi, $filter);
             </div>
         </div>
     </main>
+    </div>
 </body>
 </html>

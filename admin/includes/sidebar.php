@@ -1,14 +1,12 @@
 <?php
 /**
- * Sidebar Navigation Reusable Partial for Admin Panel
+ * Sidebar Navigation Reusable Partial for Admin Panel (Beautiful Colored UI)
  */
 $current_page = basename($_SERVER['PHP_SELF'], '.php');
 ?>
 <aside class="sidebar" id="sidebar">
     <div class="sidebar-brand">
-        <div class="avatar-circle">
-            <span class="material-icons">account_circle</span>
-        </div>
+        <img src="https://ui-avatars.com/api/?name=Admin&background=0D8B41&color=fff" alt="Admin" class="avatar-circle">
         <div>
             <h2>Admin Panel</h2>
             <small>Venue Manager</small>
@@ -25,21 +23,20 @@ $current_page = basename($_SERVER['PHP_SELF'], '.php');
             <span>Manajemen Reservasi</span>
         </a>
         <a href="master-data.php" class="<?php echo $current_page === 'master-data' ? 'active' : ''; ?>">
-            <span class="material-icons">folder</span>
+            <span class="material-icons">inventory_2</span>
             <span>Manajemen Data</span>
         </a>
         <a href="laporan.php" class="<?php echo $current_page === 'laporan' ? 'active' : ''; ?>">
-            <span class="material-icons">analytics</span>
+            <span class="material-icons">bar_chart</span>
             <span>Laporan</span>
         </a>
     </nav>
 
-    <a href="../jadwal.php" class="btn-sidebar-action">
-        <span class="material-icons">add</span>
-        <span>Tambah Reservasi</span>
-    </a>
-
     <div class="sidebar-footer">
+        <a href="../jadwal.php" class="btn-sidebar-add">
+            <span class="material-icons">add</span>
+            <span>Tambah Reservasi</span>
+        </a>
         <a href="pengaturan.php" class="<?php echo $current_page === 'pengaturan' ? 'active' : ''; ?>">
             <span class="material-icons">settings</span>
             <span>Pengaturan</span>

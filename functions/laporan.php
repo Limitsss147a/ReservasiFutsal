@@ -164,7 +164,7 @@ function get_detail_laporan_pendapatan($koneksi, $bulan = null, $tahun = null) {
         $where .= " AND MONTH(r.tanggal_main) = $bulan AND YEAR(r.tanggal_main) = $tahun";
     }
     
-    $query = "SELECT p.*, r.tanggal_main, r.jam_mulai, r.jam_selesai, r.total_harga, l.nama_lapangan, pel.nama as nama_pelanggan 
+    $query = "SELECT p.*, r.tanggal_main, r.jam_mulai, r.jam_selesai, r.total_harga, r.status_reservasi, l.nama_lapangan, l.tipe_lapangan, pel.nama as nama_pelanggan 
               FROM pembayaran p 
               JOIN reservasi r ON p.id_reservasi = r.id_reservasi 
               JOIN lapangan l ON r.id_lapangan = l.id_lapangan 
