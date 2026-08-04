@@ -59,11 +59,21 @@ $logged_in = isset($_SESSION['user_role']) && $_SESSION['user_role'] === 'pelang
                             <p style="margin:4px 0 0;font-size:.9rem;color:#64748B">(021) 1234-5678<br>WA: 0812-3456-7890</p>
                         </div>
                     </div>
-                    <div class="fasilitas-card-mock" style="text-align:left;display:flex;gap:16px;align-items:flex-start;padding:20px">
+                    <div class="fasilitas-card-mock" style="text-align:left;display:flex;gap:16px;align-items:flex-start;padding:20px;margin-bottom:16px">
                         <span class="material-icons" style="font-size:1.8rem;color:#16A34A">mail</span>
                         <div>
                             <h4 style="margin:0;font-size:1.05rem;color:#0F172A">Email</h4>
                             <p style="margin:4px 0 0;font-size:.9rem;color:#64748B">info@futsaljaya.com<br>support@futsaljaya.com</p>
+                        </div>
+                    </div>
+                    <div class="fasilitas-card-mock" style="text-align:left;display:flex;gap:16px;align-items:flex-start;padding:20px">
+                        <span class="material-icons" style="font-size:1.8rem;color:#16A34A">schedule</span>
+                        <div>
+                            <h4 style="margin:0;font-size:1.05rem;color:#0F172A">Jam Operasional</h4>
+                            <p style="margin:4px 0 0;font-size:.9rem;color:#64748B">
+                                Senin - Minggu: 08:00 - 23:00 WIB<br>
+                                <span style="font-size:.8rem;color:#16A34A;font-weight:600">✓ Buka Setiap Hari (Termasuk Hari Libur Nasional)</span>
+                            </p>
                         </div>
                     </div>
                 </div>
