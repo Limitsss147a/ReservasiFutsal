@@ -6,7 +6,7 @@ $current_page = basename($_SERVER['PHP_SELF'], '.php');
 ?>
 <aside class="sidebar" id="sidebar">
     <div class="sidebar-brand">
-        <img src="https://ui-avatars.com/api/?name=Admin&background=0D8B41&color=fff" alt="Admin" class="avatar-circle">
+        <div class="avatar-circle">AD</div>
         <div>
             <h2>Admin Panel</h2>
             <small>Venue Manager</small>

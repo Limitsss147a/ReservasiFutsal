@@ -12,6 +12,7 @@ $logged_in = isset($_SESSION['user_role']) && $_SESSION['user_role'] === 'pelang
 ?>
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,6 +20,7 @@ $logged_in = isset($_SESSION['user_role']) && $_SESSION['user_role'] === 'pelang
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 </head>
+
 <body>
     <!-- Navbar -->
     <nav class="navbar">
@@ -47,19 +49,22 @@ $logged_in = isset($_SESSION['user_role']) && $_SESSION['user_role'] === 'pelang
     <section class="hero-mockup">
         <div class="hero-mockup-content">
             <h1>Pesan Lapangan Futsal Jadi<br>Lebih Mudah & Cepat</h1>
-            <p>Platform terpercaya untuk memastikan jadwal mainmu selalu aman. Cek ketersediaan dan booking dalam hitungan detik.</p>
-            
+            <p>Platform terpercaya untuk memastikan jadwal mainmu selalu aman. Cek ketersediaan dan booking dalam
+                hitungan detik.</p>
+
             <form action="jadwal.php" method="GET" class="hero-search-card">
                 <div class="field-group">
                     <label>Tanggal</label>
-                    <input type="date" name="date" value="<?php echo date('Y-m-d'); ?>" min="<?php echo date('Y-m-d'); ?>">
+                    <input type="date" name="date" value="<?php echo date('Y-m-d'); ?>"
+                        min="<?php echo date('Y-m-d'); ?>">
                 </div>
                 <div class="field-group" style="border-left:1px solid #E2E8F0;padding-left:20px">
                     <label>Jam Mulai</label>
                     <select name="jam">
                         <option value="">Pilih Jam</option>
-                        <?php for($h=8;$h<=22;$h++): ?>
-                        <option value="<?php echo sprintf('%02d:00',$h); ?>"><?php echo sprintf('%02d:00',$h); ?></option>
+                        <?php for ($h = 8; $h <= 22; $h++): ?>
+                            <option value="<?php echo sprintf('%02d:00', $h); ?>"><?php echo sprintf('%02d:00', $h); ?>
+                            </option>
                         <?php endfor; ?>
                     </select>
                 </div>
@@ -82,12 +87,14 @@ $logged_in = isset($_SESSION['user_role']) && $_SESSION['user_role'] === 'pelang
                 <!-- Card 1 -->
                 <div class="lapangan-card-mock">
                     <div class="lapangan-img-wrap">
-                        <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=600&q=80" alt="Lapangan A - Vinyl Pro">
+                        <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=600&q=80"
+                            alt="Lapangan A - Vinyl Pro">
                         <span class="badge-pill-status available">● Tersedia Hari Ini</span>
                     </div>
                     <div class="lapangan-card-body">
                         <h3>Lapangan A - Vinyl Pro</h3>
-                        <p class="type-spec"><span class="material-icons" style="font-size:1.1rem">fit_screen</span> Vinyl Standard Internasional</p>
+                        <p class="type-spec"><span class="material-icons" style="font-size:1.1rem">fit_screen</span>
+                            Vinyl Standard Internasional</p>
                         <p class="price-tag">Mulai dari<br><strong>Rp 120.000</strong><small>/jam</small></p>
                     </div>
                 </div>
@@ -95,12 +102,14 @@ $logged_in = isset($_SESSION['user_role']) && $_SESSION['user_role'] === 'pelang
                 <!-- Card 2 -->
                 <div class="lapangan-card-mock">
                     <div class="lapangan-img-wrap">
-                        <img src="https://images.unsplash.com/photo-1529900748604-07564a03e7a6?auto=format&fit=crop&w=600&q=80" alt="Lapangan B - Sintetis">
+                        <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=600&q=80"
+                            alt="Lapangan B - Sintetis">
                         <span class="badge-pill-status limited">● Terbatas</span>
                     </div>
                     <div class="lapangan-card-body">
                         <h3>Lapangan B - Sintetis</h3>
-                        <p class="type-spec"><span class="material-icons" style="font-size:1.1rem">grass</span> Rumput Sintetis Premium</p>
+                        <p class="type-spec"><span class="material-icons" style="font-size:1.1rem">grass</span> Rumput
+                            Sintetis Premium</p>
                         <p class="price-tag">Mulai dari<br><strong>Rp 150.000</strong><small>/jam</small></p>
                     </div>
                 </div>
@@ -108,12 +117,14 @@ $logged_in = isset($_SESSION['user_role']) && $_SESSION['user_role'] === 'pelang
                 <!-- Card 3 -->
                 <div class="lapangan-card-mock">
                     <div class="lapangan-img-wrap">
-                        <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=600&q=80" alt="Lapangan C - Interlock">
+                        <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=600&q=80"
+                            alt="Lapangan C - Interlock">
                         <span class="badge-pill-status available">● Tersedia Hari Ini</span>
                     </div>
                     <div class="lapangan-card-body">
                         <h3>Lapangan C - Interlock</h3>
-                        <p class="type-spec"><span class="material-icons" style="font-size:1.1rem">grid_view</span> Interlock Futsal Flooring</p>
+                        <p class="type-spec"><span class="material-icons" style="font-size:1.1rem">grid_view</span>
+                            Interlock Futsal Flooring</p>
                         <p class="price-tag">Mulai dari<br><strong>Rp 130.000</strong><small>/jam</small></p>
                     </div>
                 </div>
@@ -125,7 +136,8 @@ $logged_in = isset($_SESSION['user_role']) && $_SESSION['user_role'] === 'pelang
     <section class="section" style="background:#F8FAFC">
         <div class="container">
             <h2 class="section-title text-center">Fasilitas Lengkap</h2>
-            <p class="section-subtitle text-center">Kenyamanan Anda dan tim adalah prioritas kami. Nikmati fasilitas unggulan di setiap kunjungan.</p>
+            <p class="section-subtitle text-center">Kenyamanan Anda dan tim adalah prioritas kami. Nikmati fasilitas
+                unggulan di setiap kunjungan.</p>
 
             <div class="fasilitas-grid">
                 <div class="fasilitas-card-mock">
@@ -189,7 +201,8 @@ $logged_in = isset($_SESSION['user_role']) && $_SESSION['user_role'] === 'pelang
             <div class="footer-soft-grid">
                 <div class="footer-brand">
                     <h3>Futsal Jaya</h3>
-                    <p>Solusi cerdas untuk manajemen dan pemesanan lapangan futsal. Bermain lebih tenang, manajemen lebih gampang.</p>
+                    <p>Solusi cerdas untuk manajemen dan pemesanan lapangan futsal. Bermain lebih tenang, manajemen
+                        lebih gampang.</p>
                 </div>
                 <div class="footer-col">
                     <h4>Tautan</h4>
@@ -199,10 +212,12 @@ $logged_in = isset($_SESSION['user_role']) && $_SESSION['user_role'] === 'pelang
                     <a href="kontak.php">Bantuan</a>
                 </div>
                 <div class="footer-col" style="text-align:right">
-                    <p style="margin-top:36px;color:#64748B;font-size:.85rem">© 2024 Futsal Jaya. Seluruh hak cipta dilindungi.</p>
+                    <p style="margin-top:36px;color:#64748B;font-size:.85rem">© 2024 Futsal Jaya. Seluruh hak cipta
+                        dilindungi.</p>
                 </div>
             </div>
         </div>
     </footer>
 </body>
+
 </html>
