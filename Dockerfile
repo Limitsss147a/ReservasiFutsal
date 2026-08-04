@@ -1,10 +1,11 @@
 FROM php:8.2-apache
 
+# Disable conflicting MPM modules and enable mpm_prefork & rewrite
+RUN a2dismod mpm_event mpm_worker || true \
+    && a2enmod mpm_prefork rewrite
+
 # Install extension PHP mysqli
 RUN docker-php-ext-install mysqli && docker-php-ext-enable mysqli
-
-# Enable Apache rewrite module
-RUN a2enmod rewrite
 
 # Copy project files
 COPY . /var/www/html/
