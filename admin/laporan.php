@@ -80,14 +80,11 @@ $laporan_detail = get_detail_laporan_pendapatan($koneksi, $bulan, $tahun);
                         if ($r['status_reservasi'] === 'dibatalkan') { $status_text = 'Batal'; }
                     ?>
                     <tr>
-                        <td><?php echo date('d M Y', strtotime($r['tanggal_main'])); ?></td>
-                        <td class="id-text">#RSV-<?php echo str_pad($r['id_reservasi'], 4, '0', STR_PAD_LEFT); ?></td>
-                        <td><span class="fw-bold"><?php echo htmlspecialchars($r['nama_pelanggan']); ?></span></td>
-                        <td>
-                            <span class="fw-bold"><?php echo htmlspecialchars($r['nama_lapangan']); ?></span>
-                            <span class="text-sub">(<?php echo htmlspecialchars($r['tipe_lapangan']); ?>)</span>
-                        </td>
-                        <td class="fw-bold">Rp <?php echo number_format($r['total_harga'],0,',','.'); ?></td>
+                        <td><?php echo date('d/m/Y', strtotime($r['tanggal_main'])); ?></td>
+                        <td><span class="fw-bold" style="color: #000;">#RSV-<?php echo str_pad($r['id_reservasi'], 4, '0', STR_PAD_LEFT); ?></span></td>
+                        <td><?php echo htmlspecialchars($r['nama_pelanggan']); ?></td>
+                        <td><?php echo htmlspecialchars($r['nama_lapangan']) . ' (' . htmlspecialchars($r['tipe_lapangan']) . ')'; ?></td>
+                        <td><?php echo number_format($r['total_harga'],0,',','.'); ?></td>
                         <td><span class="<?php echo $status_class; ?>"><?php echo $status_text; ?></span></td>
                     </tr>
                     <?php endforeach; endif; ?>

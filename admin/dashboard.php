@@ -17,8 +17,8 @@ $reservasi_menunggu = get_semua_reservasi($koneksi, 'menunggu');
 </head><body>
     <?php require_once 'includes/sidebar.php'; ?>
 
-    <main class="admin-main-mockup">
-        <div class="admin-header-mockup">
+    <main class="admin-main">
+        <div class="admin-header">
             <div>
                 <h1>Overview</h1>
                 <p>Ringkasan aktivitas operasional lapangan hari ini.</p>

@@ -103,3 +103,15 @@ a { text-decoration: none; color: inherit; }
 .data-table { width: 100%; border-collapse: collapse; text-align: left; }
 .data-table th, .data-table td { padding: 16px 20px; border-bottom: 1px solid #F1F5F9; vertical-align: middle; }
 .data-table th { font-size: .75rem; font-weight: 700; color: #64748B; letter-spacing: 0.5px; text-transform: uppercase; background: #F8FAFC; border-bottom: 1px solid #E2E8F0; }
+
+/* Modals */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 200; padding: 24px; }
+.modal-overlay.active { display: flex; }
+.modal { background: #FFFFFF; border-radius: 16px; padding: 32px; width: 100%; max-width: 520px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); max-height: 90vh; overflow-y: auto; }
+.modal h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: 20px; }
+.modal-actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px; }
+
+/* Buttons */
+.btn-outline { background: #FFFFFF; border: 1px solid #E2E8F0; color: #0F172A; }
+.btn-outline:hover { background: #F1F5F9; border-color: #CBD5E1; }
+.btn-sm { padding: 6px 12px; font-size: .85rem; }

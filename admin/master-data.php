@@ -71,8 +71,8 @@ $nama_bulan = ['','Januari','Februari','Maret','April','Mei','Juni','Juli','Agus
 
         <!-- TAB 1: PENGATURAN LAPANGAN (Exact Layout Image 2) -->
         <?php if ($active_tab === 'lapangan'): ?>
-            <div class="card-frame">
-                <div class="card-frame-header">
+            <div class="card">
+                <div class="card-header">
                     <h3>Daftar Lapangan</h3>
                     <button class="btn btn-outline btn-sm" onclick="document.getElementById('modal-tambah').classList.add('active')" id="btn-tambah-lapangan" style="font-weight:600">
                         + Tambah
@@ -122,8 +122,8 @@ $nama_bulan = ['','Januari','Februari','Maret','April','Mei','Juni','Juli','Agus
 
         <!-- TAB 2: DATA PELANGGAN -->
         <?php elseif ($active_tab === 'pelanggan'): ?>
-            <div class="card-frame">
-                <div class="card-frame-header">
+            <div class="card">
+                <div class="card-header">
                     <h3>Data Pelanggan</h3>
                     <form method="GET" action="" style="display:flex;gap:8px;margin:0">
                         <input type="hidden" name="tab" value="pelanggan">
@@ -164,8 +164,8 @@ $nama_bulan = ['','Januari','Februari','Maret','April','Mei','Juni','Juli','Agus
 
         <!-- TAB 3: LAPORAN PENDAPATAN -->
         <?php elseif ($active_tab === 'pendapatan'): ?>
-            <div class="card-frame">
-                <div class="card-frame-header">
+            <div class="card">
+                <div class="card-header">
                     <h3>Laporan Pendapatan</h3>
                     <form method="GET" style="display:flex;gap:8px;align-items:center;margin:0">
                         <input type="hidden" name="tab" value="pendapatan">
