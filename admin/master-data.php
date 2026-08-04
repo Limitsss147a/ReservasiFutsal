@@ -183,21 +183,21 @@ $nama_bulan = ['','Januari','Februari','Maret','April','Mei','Juni','Juli','Agus
                     </form>
                 </div>
 
-                <div class="grid-3 mb-3">
-                    <div class="stat-card" style="border-left:4px solid var(--success)">
+                <div class="grid-3 mb-3" style="padding: 24px 24px 0 24px;">
+                    <div class="stat-card" style="border-left:4px solid #10B981; background:#F0FDF4;">
                         <div class="stat-label">Total Pendapatan Terverifikasi</div>
-                        <div class="stat-value" style="color:var(--primary)">Rp <?php echo number_format($rekap_bulanan['total_pendapatan'],0,',','.'); ?></div>
-                        <div class="stat-change"><span class="material-icons" style="font-size:.9rem">verified</span> Periode <?php echo $nama_bulan[$filter_bulan] . ' ' . $filter_tahun; ?></div>
+                        <div class="stat-value" style="color:#059669">Rp <?php echo number_format($rekap_bulanan['total_pendapatan'],0,',','.'); ?></div>
+                        <div class="stat-change" style="color:#059669"><span class="material-icons" style="font-size:.9rem">verified</span> Periode <?php echo $nama_bulan[$filter_bulan] . ' ' . $filter_tahun; ?></div>
                     </div>
-                    <div class="stat-card" style="border-left:4px solid var(--primary)">
+                    <div class="stat-card" style="border-left:4px solid #3B82F6; background:#EFF6FF;">
                         <div class="stat-label">Total Reservasi Berhasil</div>
-                        <div class="stat-value"><?php echo $rekap_bulanan['dikonfirmasi'] + $rekap_bulanan['selesai']; ?> Transaksi</div>
-                        <div class="stat-change"><span class="material-icons" style="font-size:.9rem">check_circle</span> Status Terverifikasi/Selesai</div>
+                        <div class="stat-value" style="color:#1D4ED8"><?php echo $rekap_bulanan['dikonfirmasi'] + $rekap_bulanan['selesai']; ?> Transaksi</div>
+                        <div class="stat-change" style="color:#2563EB"><span class="material-icons" style="font-size:.9rem">check_circle</span> Status Terverifikasi/Selesai</div>
                     </div>
-                    <div class="stat-card" style="border-left:4px solid var(--accent)">
+                    <div class="stat-card" style="border-left:4px solid #F59E0B; background:#FFFBEB;">
                         <div class="stat-label">Pendapatan Menunggu</div>
-                        <div class="stat-value" style="color:var(--accent)"><?php echo $rekap_bulanan['menunggu']; ?> Transaksi</div>
-                        <div class="stat-change negative"><span class="material-icons" style="font-size:.9rem">pending</span> Membutuhkan Verifikasi</div>
+                        <div class="stat-value" style="color:#D97706"><?php echo $rekap_bulanan['menunggu']; ?> Transaksi</div>
+                        <div class="stat-change negative" style="color:#D97706"><span class="material-icons" style="font-size:.9rem">pending</span> Membutuhkan Verifikasi</div>
                     </div>
                 </div>
 
