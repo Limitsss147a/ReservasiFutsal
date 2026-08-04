@@ -15,10 +15,9 @@ $kategori_filter = isset($_GET['kategori']) ? $_GET['kategori'] : 'semua';
 $logged_in = isset($_SESSION['user_role']) && $_SESSION['user_role'] === 'pelanggan';
 
 // Get booked reservations for selected date
-$query_res = "SELECT r.*, dr.id_lapangan, dr.jam_mulai, dr.jam_selesai, r.status_reservasi 
-              FROM reservasi r 
-              JOIN detail_reservasi dr ON r.id_reservasi = dr.id_reservasi 
-              WHERE r.tanggal_main = '$selected_date' AND r.status_reservasi != 'dibatalkan'";
+$query_res = "SELECT id_lapangan, jam_mulai, jam_selesai, status_reservasi 
+              FROM reservasi 
+              WHERE tanggal_main = '$selected_date' AND status_reservasi != 'dibatalkan'";
 $res_result = mysqli_query($koneksi, $query_res);
 
 $booked_slots = []; // Key: id_lapangan_hour -> status
