@@ -1,6 +1,7 @@
 <?php
 /**
  * FUTSAL JAYA - Pembayaran
+ * Matching UI Design System
  */
 session_start();
 require_once 'config/database.php';
@@ -53,20 +54,26 @@ $logged_in = true;
     <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 </head>
 <body>
+    <!-- Navbar -->
     <nav class="navbar">
         <div class="nav-inner">
-            <a href="index.php" class="logo"><span class="material-icons icon">sports_soccer</span>Futsal Jaya</a>
+            <a href="index.php" class="logo">Futsal Jaya</a>
             <div class="nav-links">
-                <a href="index.php">Beranda</a><a href="jadwal.php">Jadwal</a><a href="riwayat.php">Riwayat</a>
-                <a href="proses/logout.php" class="btn-login">Logout</a>
+                <a href="index.php">Beranda</a>
+                <a href="jadwal.php">Jadwal</a>
+                <a href="daftar-lapangan.php">Daftar Lapangan</a>
+                <a href="cara-booking.php">Cara Booking</a>
+                <a href="kontak.php">Kontak</a>
+                <a href="riwayat.php" class="active">Riwayat Saya</a>
+                <a href="proses/logout.php" class="btn-login-nav">Logout</a>
             </div>
         </div>
     </nav>
 
     <section class="section">
-        <div class="container" style="max-width:800px">
-            <h1 class="section-title">Konfirmasi & Pembayaran</h1>
-            <p class="section-subtitle">Selesaikan pembayaran untuk mengamankan jadwal Anda.</p>
+        <div class="container" style="max-width:860px">
+            <h2 class="section-title text-center">Konfirmasi & Pembayaran</h2>
+            <p class="section-subtitle text-center">Selesaikan pembayaran untuk mengamankan jadwal lapangan Anda.</p>
 
             <?php if ($success): ?>
                 <div class="alert alert-success"><span class="material-icons">check_circle</span> <?php echo $success; ?></div>
@@ -76,85 +83,103 @@ $logged_in = true;
             <?php endif; ?>
 
             <!-- Detail Booking -->
-            <div class="card mb-3">
-                <div class="card-body">
-                    <h3 style="margin-bottom:20px"><span class="material-icons" style="vertical-align:middle;color:var(--primary)">receipt_long</span> Detail Reservasi</h3>
-                    <div class="grid-2" style="gap:16px">
-                        <div>
-                            <div class="summary-row"><span class="label">ID Reservasi</span><span class="value">#<?php echo $detail['id_reservasi']; ?></span></div>
-                            <div class="summary-row"><span class="label">Lapangan</span><span class="value"><?php echo htmlspecialchars($detail['nama_lapangan']); ?></span></div>
-                            <div class="summary-row"><span class="label">Tipe</span><span class="value"><?php echo htmlspecialchars($detail['tipe_lapangan']); ?></span></div>
-                        </div>
-                        <div>
-                            <div class="summary-row"><span class="label">Tanggal</span><span class="value"><?php echo date('d/m/Y', strtotime($detail['tanggal_main'])); ?></span></div>
-                            <div class="summary-row"><span class="label">Jam</span><span class="value"><?php echo substr($detail['jam_mulai'],0,5) . ' - ' . substr($detail['jam_selesai'],0,5); ?></span></div>
-                            <div class="summary-row"><span class="label">Status</span><span class="value"><span class="badge badge-warning"><?php echo $detail['status_reservasi']; ?></span></span></div>
-                        </div>
+            <div class="schedule-frame-card" style="margin-bottom:24px">
+                <h3 style="font-size:1.25rem;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:8px">
+                    <span class="material-icons" style="color:#16A34A">receipt_long</span> Detail Reservasi
+                </h3>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px;background:#F8FAFC;border-radius:12px;border:1px solid #E2E8F0">
+                    <div>
+                        <div style="margin-bottom:12px;display:flex;justify-content:space-between"><span style="color:#64748B;font-size:.9rem">ID Reservasi</span><strong style="color:#0F172A">#<?php echo $detail['id_reservasi']; ?></strong></div>
+                        <div style="margin-bottom:12px;display:flex;justify-content:space-between"><span style="color:#64748B;font-size:.9rem">Lapangan</span><strong style="color:#0F172A"><?php echo htmlspecialchars($detail['nama_lapangan']); ?></strong></div>
+                        <div style="display:flex;justify-content:space-between"><span style="color:#64748B;font-size:.9rem">Tipe</span><strong style="color:#0F172A"><?php echo htmlspecialchars($detail['tipe_lapangan']); ?></strong></div>
                     </div>
-                    <div class="summary-row summary-total" style="margin-top:16px">
-                        <span class="label" style="font-weight:700;font-size:1.1rem">Total Harga</span>
-                        <span class="value" style="color:var(--primary);font-size:1.25rem">Rp <?php echo number_format($detail['total_harga'], 0, ',', '.'); ?></span>
+                    <div>
+                        <div style="margin-bottom:12px;display:flex;justify-content:space-between"><span style="color:#64748B;font-size:.9rem">Tanggal Main</span><strong style="color:#0F172A"><?php echo date('d M Y', strtotime($detail['tanggal_main'])); ?></strong></div>
+                        <div style="margin-bottom:12px;display:flex;justify-content:space-between"><span style="color:#64748B;font-size:.9rem">Jam</span><strong style="color:#0F172A"><?php echo substr($detail['jam_mulai'],0,5) . ' - ' . substr($detail['jam_selesai'],0,5); ?></strong></div>
+                        <div style="display:flex;justify-content:space-between"><span style="color:#64748B;font-size:.9rem">Status</span><span class="slot-cell-btn pending" style="padding:2px 8px;font-size:.8rem;cursor:default">Menunggu Pembayaran</span></div>
                     </div>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:20px;border-top:1px dashed #CBD5E1">
+                    <span style="font-weight:700;font-size:1.1rem;color:#0F172A">Total Harga</span>
+                    <span style="color:#16A34A;font-size:1.5rem;font-weight:800">Rp <?php echo number_format($detail['total_harga'], 0, ',', '.'); ?></span>
                 </div>
             </div>
 
             <?php if (!$detail['id_pembayaran']): ?>
             <!-- Form Pembayaran -->
-            <div class="card">
-                <div class="card-body">
-                    <h3 style="margin-bottom:20px"><span class="material-icons" style="vertical-align:middle;color:var(--accent)">payment</span> Kirim Pembayaran</h3>
-                    <div class="alert alert-info" style="margin-bottom:20px">
-                        <span class="material-icons">info</span>
-                        Transfer ke: <strong>BCA 1234567890 a.n. Futsal Jaya</strong>
-                    </div>
-                    <form method="POST" action="" enctype="multipart/form-data">
-                        <div class="grid-2">
-                            <div class="form-group">
-                                <label class="form-label">Metode Pembayaran</label>
-                                <select name="metode_pembayaran" class="form-control" id="metode-bayar">
-                                    <option value="Transfer BCA">Transfer BCA</option>
-                                    <option value="Transfer Mandiri">Transfer Mandiri</option>
-                                    <option value="Transfer BRI">Transfer BRI</option>
-                                    <option value="Transfer BNI">Transfer BNI</option>
-                                    <option value="GoPay">GoPay</option>
-                                    <option value="OVO">OVO</option>
-                                    <option value="DANA">DANA</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label">Jenis Pembayaran</label>
-                                <select name="jenis_bayar" class="form-control" id="jenis-bayar">
-                                    <option value="Lunas">Lunas (100%)</option>
-                                    <option value="DP">DP (50%)</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Upload Bukti Transfer</label>
-                            <input type="file" name="bukti_transfer" class="form-control" accept="image/*" id="bukti-upload">
-                        </div>
-                        <button type="submit" class="btn btn-primary btn-block" id="btn-bayar">
-                            <span class="material-icons">send</span> Kirim Pembayaran
-                        </button>
-                    </form>
+            <div class="schedule-frame-card">
+                <h3 style="font-size:1.25rem;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:8px">
+                    <span class="material-icons" style="color:#D97706">payment</span> Kirim Pembayaran
+                </h3>
+                
+                <div style="background:#EFF6FF;border:1px solid #BFDBFE;padding:16px;border-radius:10px;margin-bottom:24px;display:flex;align-items:center;gap:12px;color:#1E3A8A">
+                    <span class="material-icons" style="font-size:1.5rem;color:#3B82F6">info</span>
+                    <div>Silakan transfer pembayaran ke rekening: <strong>BCA 1234567890 a.n. Futsal Jaya</strong></div>
                 </div>
+
+                <form method="POST" action="" enctype="multipart/form-data">
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px">
+                        <div class="form-group" style="margin:0">
+                            <label class="form-label">Metode Pembayaran</label>
+                            <select name="metode_pembayaran" class="form-control" style="background:#FFF" id="metode-bayar">
+                                <option value="Transfer BCA">Transfer BCA</option>
+                                <option value="Transfer Mandiri">Transfer Mandiri</option>
+                                <option value="Transfer BRI">Transfer BRI</option>
+                                <option value="Transfer BNI">Transfer BNI</option>
+                                <option value="GoPay">GoPay</option>
+                                <option value="OVO">OVO</option>
+                                <option value="DANA">DANA</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin:0">
+                            <label class="form-label">Jenis Pembayaran</label>
+                            <select name="jenis_bayar" class="form-control" style="background:#FFF" id="jenis-bayar">
+                                <option value="Lunas">Lunas (100%)</option>
+                                <option value="DP">DP (50%)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-bottom:28px">
+                        <label class="form-label">Upload Bukti Transfer</label>
+                        <input type="file" name="bukti_transfer" class="form-control" style="background:#FFF;padding:10px" accept="image/*" id="bukti-upload">
+                    </div>
+                    <button type="submit" class="btn-proceed-booking active btn-block" style="margin:0" id="btn-bayar">
+                        <span class="material-icons" style="margin-right:8px;font-size:1.1rem;vertical-align:middle">send</span> Kirim Bukti Pembayaran
+                    </button>
+                </form>
             </div>
             <?php else: ?>
-            <div class="card">
-                <div class="card-body text-center" style="padding:40px">
-                    <span class="material-icons" style="font-size:4rem;color:var(--success)">verified</span>
-                    <h3 class="mt-2">Pembayaran Sudah Dikirim</h3>
-                    <p style="color:var(--text-secondary);margin:12px 0">Status: <span class="badge badge-<?php echo $detail['status_pembayaran'] === 'terverifikasi' ? 'success' : 'warning'; ?>"><?php echo $detail['status_pembayaran']; ?></span></p>
-                    <p style="font-size:.9rem;color:var(--text-muted)">Metode: <?php echo htmlspecialchars($detail['metode_pembayaran']); ?> | Jumlah: Rp <?php echo number_format($detail['jumlah_bayar'], 0, ',', '.'); ?></p>
-                    <a href="riwayat.php" class="btn btn-green mt-3">Lihat Riwayat Reservasi</a>
-                </div>
+            <div class="schedule-frame-card text-center" style="padding:60px">
+                <span class="material-icons" style="font-size:4.5rem;color:#16A34A">verified</span>
+                <h3 style="margin-top:16px;font-size:1.4rem;color:#0F172A">Pembayaran Berhasil Dikirim</h3>
+                <p style="color:#64748B;margin:12px 0;font-size:1.05rem">Status: <span class="slot-cell-btn <?php echo $detail['status_pembayaran'] === 'terverifikasi' ? 'available' : 'pending'; ?>" style="padding:4px 12px;cursor:default"><?php echo $detail['status_pembayaran']; ?></span></p>
+                <p style="font-size:.95rem;color:#64748B;margin-bottom:32px">Metode: <strong style="color:#0F172A"><?php echo htmlspecialchars($detail['metode_pembayaran']); ?></strong> &bull; Jumlah: <strong style="color:#0F172A">Rp <?php echo number_format($detail['jumlah_bayar'], 0, ',', '.'); ?></strong></p>
+                <a href="riwayat.php" class="btn-proceed-booking active" style="display:inline-block;width:auto;padding:12px 28px">Kembali ke Riwayat</a>
             </div>
             <?php endif; ?>
         </div>
     </section>
 
-    <footer class="footer">
-        <div class="container"><div class="footer-bottom">© 2024 Futsal Jaya. Seluruh hak cipta dilindungi.</div></div>
+    <!-- Footer -->
+    <footer class="footer-soft">
+        <div class="container">
+            <div class="footer-soft-grid">
+                <div class="footer-brand">
+                    <h3>Futsal Jaya</h3>
+                    <p>Solusi cerdas untuk manajemen dan pemesanan lapangan futsal. Bermain lebih tenang, manajemen lebih gampang.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Tautan</h4>
+                    <a href="index.php">Tentang Kami</a>
+                    <a href="#">Kebijakan Privasi</a>
+                    <a href="#">Syarat & Ketentuan</a>
+                    <a href="kontak.php">Bantuan</a>
+                </div>
+                <div class="footer-col" style="text-align:right">
+                    <p style="margin-top:36px;color:#64748B;font-size:.85rem">© 2024 Futsal Jaya. Seluruh hak cipta dilindungi.</p>
+                </div>
+            </div>
+        </div>
     </footer>
 </body>
 </html>

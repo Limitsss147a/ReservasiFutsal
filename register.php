@@ -1,6 +1,7 @@
 <?php
 /**
  * FUTSAL JAYA - Register Pelanggan
+ * Matching UI Design System
  */
 session_start();
 require_once 'config/database.php';
@@ -34,15 +35,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daftar - Futsal Jaya</title>
+    <title>Daftar Akun - Futsal Jaya</title>
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 </head>
 <body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="index.php" class="logo">Futsal Jaya</a>
+            <div class="nav-links">
+                <a href="index.php">Beranda</a>
+                <a href="jadwal.php">Jadwal</a>
+                <a href="daftar-lapangan.php">Daftar Lapangan</a>
+                <a href="cara-booking.php">Cara Booking</a>
+                <a href="kontak.php">Kontak</a>
+                <a href="login.php" class="btn-login-nav">Login</a>
+                <a href="register.php" class="btn-daftar-nav" style="background:#084D1A">Daftar</a>
+            </div>
+        </div>
+    </nav>
+
     <div class="auth-page">
-        <div class="auth-card">
+        <div class="auth-card" style="max-width:500px">
             <div class="logo">
-                <span class="material-icons">sports_soccer</span>
+                <span class="material-icons" style="font-size:2rem;vertical-align:middle">sports_soccer</span>
                 <h2>Futsal Jaya</h2>
             </div>
             <p class="auth-subtitle">Buat akun baru untuk mulai booking</p>
@@ -67,20 +84,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <label class="form-label">Email</label>
                     <input type="email" name="email" class="form-control" placeholder="contoh@email.com" required id="reg-email">
                 </div>
-                <div class="form-group">
-                    <label class="form-label">Password</label>
-                    <input type="password" name="password" class="form-control" placeholder="Minimal 6 karakter" required id="reg-password">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" name="password" class="form-control" placeholder="Minimal 6 karakter" required id="reg-password">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Konfirmasi</label>
+                        <input type="password" name="konfirmasi_password" class="form-control" placeholder="Ulangi password" required id="reg-confirm">
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label class="form-label">Konfirmasi Password</label>
-                    <input type="password" name="konfirmasi_password" class="form-control" placeholder="Ulangi password" required id="reg-confirm">
-                </div>
-                <button type="submit" class="btn btn-green btn-block" id="btn-register">
-                    <span class="material-icons">person_add</span> Daftar Sekarang
+                <button type="submit" class="btn-proceed-booking active btn-block" style="margin-top:12px" id="btn-register">
+                    Daftar Sekarang <span class="material-icons" style="margin-left:8px">person_add</span>
                 </button>
             </form>
-            <p style="text-align:center;margin-top:24px;font-size:.9rem;color:var(--text-secondary)">
-                Sudah punya akun? <a href="login.php" style="color:var(--primary);font-weight:600">Masuk di sini</a>
+            
+            <p style="text-align:center;margin-top:24px;font-size:.9rem;color:#64748B">
+                Sudah punya akun? <a href="login.php" style="color:#16A34A;font-weight:700">Masuk di sini</a>
             </p>
         </div>
     </div>

@@ -1,6 +1,7 @@
 <?php
 /**
  * FUTSAL JAYA - Login Pelanggan
+ * Matching UI Design System
  */
 session_start();
 require_once 'config/database.php';
@@ -29,10 +30,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 </head>
 <body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="index.php" class="logo">Futsal Jaya</a>
+            <div class="nav-links">
+                <a href="index.php">Beranda</a>
+                <a href="jadwal.php">Jadwal</a>
+                <a href="daftar-lapangan.php">Daftar Lapangan</a>
+                <a href="cara-booking.php">Cara Booking</a>
+                <a href="kontak.php">Kontak</a>
+                <a href="login.php" class="btn-login-nav" style="background:#F1F5F9">Login</a>
+                <a href="register.php" class="btn-daftar-nav">Daftar</a>
+            </div>
+        </div>
+    </nav>
+
     <div class="auth-page">
         <div class="auth-card">
             <div class="logo">
-                <span class="material-icons">sports_soccer</span>
+                <span class="material-icons" style="font-size:2rem;vertical-align:middle">sports_soccer</span>
                 <h2>Futsal Jaya</h2>
             </div>
             <p class="auth-subtitle">Silakan masuk untuk mulai booking lapangan</p>
@@ -51,23 +68,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <input type="password" name="password" class="form-control" placeholder="Masukkan password" required id="login-password">
                 </div>
                 <div style="text-align:right;margin-bottom:20px;">
-                    <a href="lupa-password.php" style="color:var(--primary);font-size:.85rem;font-weight:500">Lupa kata sandi?</a>
+                    <a href="lupa-password.php" style="color:#16A34A;font-size:.85rem;font-weight:600">Lupa kata sandi?</a>
                 </div>
-                <button type="submit" class="btn btn-green btn-block" id="btn-login">
-                    <span class="material-icons">login</span> Masuk
+                <button type="submit" class="btn-proceed-booking active btn-block" style="margin-top:0" id="btn-login">
+                    Masuk Sekarang <span class="material-icons" style="margin-left:8px">login</span>
                 </button>
             </form>
-            <p style="text-align:center;margin-top:24px;font-size:.9rem;color:var(--text-secondary)">
-                Belum punya akun? <a href="register.php" style="color:var(--primary);font-weight:600">Daftar di sini</a>
+            
+            <p style="text-align:center;margin-top:24px;font-size:.9rem;color:#64748B">
+                Belum punya akun? <a href="register.php" style="color:#16A34A;font-weight:700">Daftar di sini</a>
             </p>
-            <div style="text-align:center;margin-top:32px;padding-top:20px;border-top:1px solid var(--border)">
-                <a href="admin/login.php" style="font-size:.8rem;color:var(--text-muted)">
-                    <span class="material-icons" style="font-size:.9rem;vertical-align:middle">admin_panel_settings</span> Login sebagai Admin
+            
+            <div style="text-align:center;margin-top:32px;padding-top:24px;border-top:1px solid #E2E8F0">
+                <a href="admin/login.php" style="font-size:.85rem;color:#94A3B8;font-weight:500;display:inline-flex;align-items:center;gap:4px">
+                    <span class="material-icons" style="font-size:1.1rem">admin_panel_settings</span> Login sebagai Admin
                 </a>
             </div>
-            <p style="text-align:center;margin-top:16px;font-size:.75rem;color:var(--text-muted)">
-                © 2024 Futsal Jaya. Nikmati kemudahan booking lapangan futsal.
-            </p>
         </div>
     </div>
 </body>
