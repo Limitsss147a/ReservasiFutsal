@@ -68,13 +68,13 @@ $reservasi_list = get_semua_reservasi($koneksi, $filter);
                         $is_pending = ($r['status_reservasi'] === 'menunggu' || $r['status_pembayaran'] === 'menunggu_verifikasi');
                     ?>
                     <tr>
-                        <td class="fw-bold">#RSV-<?php echo str_pad($r['id_reservasi'], 4, '0', STR_PAD_LEFT); ?></td>
+                        <td class="id-text">#RSV-<?php echo str_pad($r['id_reservasi'], 4, '0', STR_PAD_LEFT); ?></td>
                         <td>
                             <strong class="fw-bold"><?php echo htmlspecialchars($r['nama_pelanggan']); ?></strong>
                             <span class="text-muted-sm"><?php echo htmlspecialchars($r['no_hp']); ?></span>
                         </td>
                         <td>
-                            <span class="fw-bold" style="font-weight:500"><?php echo date('d M Y', strtotime($r['tanggal_main'])); ?>, <?php echo substr($r['jam_mulai'],0,5).' - '.substr($r['jam_selesai'],0,5); ?></span>
+                            <span class="fw-bold"><?php echo date('d M Y', strtotime($r['tanggal_main'])); ?>, <?php echo substr($r['jam_mulai'],0,5).' - '.substr($r['jam_selesai'],0,5); ?></span>
                             <span class="text-muted-sm"><?php echo htmlspecialchars($r['nama_lapangan']); ?> (<?php echo htmlspecialchars($r['tipe_lapangan']); ?>)</span>
                         </td>
                         <td class="fw-bold">Rp <?php echo number_format($r['total_harga'],0,',','.'); ?></td>
